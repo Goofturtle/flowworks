@@ -236,7 +236,7 @@ img{display:block;max-width:100%}
 .tbtn.icon{width:32px;padding:0;justify-content:center}
 
 /* ---------- Small pieces ---------- */
-.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-1);background:var(--bg-4);color:var(--tx-2);font-size:12px;line-height:1.3;font-weight:500;font-family:var(--font);box-shadow:inset 0 0 0 1px var(--line)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-1);background:var(--bg-4);color:var(--tx-2);font-size:12px;line-height:1;font-weight:500;font-family:var(--font);box-shadow:inset 0 0 0 1px var(--line)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--tx-3);flex:none}
 .dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)} .dot.info,.dot.accent{background:var(--accent)} .dot.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tx-4)}
 .dot.live{position:relative}
@@ -247,7 +247,7 @@ img{display:block;max-width:100%}
 .badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.warn{background:var(--warn-bg);color:var(--warn)} .badge.bad{background:var(--bad-bg);color:var(--bad)} .badge.info{background:var(--accent-bg);color:var(--accent)}
 .badge.outline{background:none;box-shadow:inset 0 0 0 1px var(--line-2)}
 .count{font-size:12.5px;line-height:1.3;color:var(--tx-3);font-variant-numeric:tabular-nums;font-weight:500}
-.pill-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bg-4);color:var(--tx-2);font-size:12px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums}
+.pill-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bg-4);color:var(--tx-2);font-size:12px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
 .pill-count.strong{background:var(--accent);color:var(--accent-ink)}
 .pill-count.warn{background:var(--warn-bg);color:var(--warn)}
 .pill-count.bad{background:var(--bad-bg);color:var(--bad)}

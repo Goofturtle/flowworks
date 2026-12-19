@@ -137,7 +137,7 @@
 .hm-step-label{display:flex;gap:clamp(9px,.95cqw,16px);align-items:start;flex:1;min-height:clamp(68px,6.2cqw,114px);padding-bottom:var(--unit)}
 .hm-step-label strong{display:block;font-size:clamp(17px,1.39cqw,25px);line-height:1.36;font-weight:660;letter-spacing:-.02em}
 .hm-caption{display:block;margin-top:clamp(4px,.4cqw,8px);font-size:var(--caption);color:var(--tx-2);line-height:1.35}
-.hm-index{flex:none;width:clamp(26px,2.16cqw,40px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(15px,1.16cqw,21px);font-weight:640;background:var(--accent-bg);color:var(--accent);border-radius:clamp(7px,.6cqw,11px)}
+.hm-index{flex:none;width:clamp(26px,2.16cqw,40px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(15px,1.16cqw,21px);line-height:1;font-weight:640;background:var(--accent-bg);color:var(--accent);border-radius:clamp(7px,.6cqw,11px)}
 .hm-step-go{display:flex;align-items:center;gap:.7em;align-self:flex-end;height:clamp(38px,3.1cqw,58px);justify-content:center;min-width:clamp(98px,7.3cqw,135px);padding-inline:1.15em;background:var(--primary-bg);color:var(--primary-tx);font-size:var(--caption);font-weight:500;border-radius:999px;margin-top:var(--unit)}
 .hm-step-go svg,.hm-launch header svg{width:1.09em;height:1.09em;transition:transform .23s var(--ease)}
 .hm-step.is-seen .hm-step-go{background:transparent;color:var(--tx-1);box-shadow:inset 0 0 0 1px var(--line-3)}
