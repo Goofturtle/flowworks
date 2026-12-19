@@ -25,12 +25,33 @@
 <link rel="stylesheet" href="css/phone.css">
 <link rel="stylesheet" href="css/search.css">
 <script defer src="vendor/lucide-0.469.0.min.js"></script>
+<style>
+  /* Load: only the page background for 200 ms, then the mark if still loading; the app fades in once its first screen and fonts are ready. */
+  html.fw-loading #app{opacity:0}
+  html:not(.fw-loading) .boot{display:none}
+  .boot{position:fixed;inset:0;opacity:0;animation:fw-in .18s ease-out .2s forwards}
+  html.fw-shown #app{animation:fw-in .18s ease-out}
+  @keyframes fw-in{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.boot{animation-duration:0s}html.fw-shown #app{animation:none}}
+</style>
+<script>
+  // Decide the theme before the first paint, and keep the app hidden until its first screen is ready.
+  (function () {
+    var d = document.documentElement; d.classList.add('fw-loading');
+    try { var s = JSON.parse(localStorage.getItem('fw:state:' + new URL('./', location.href).pathname) || 'null'); if (s && s.v === 6 && s.ui && (s.ui.uiV || 1) >= 2 && s.ui.theme) d.dataset.theme = s.ui.theme; } catch (e) {}
+    var ready = false;
+    Object.defineProperty(window, '__fwReady', { configurable: true, get: function () { return ready; }, set: function (v) {
+      if (!v || ready) return; ready = true;
+      var f = document.fonts ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1000); })]) : Promise.resolve();
+      f.then(function () { requestAnimationFrame(function () { d.classList.remove('fw-loading'); d.classList.add('fw-shown'); }); });
+    } });
+  })();
+</script>
 </head>
 <body>
-<div id="app">
-  <div class="boot" aria-label="Loading FlowWorks">
-    <svg viewBox="0 0 24 24" width="36" height="36"><rect width="24" height="24" rx="7" fill="#1B1B1F"/><path d="M8 6.5h8.5v2.6h-5.7v2.5h4.9v2.6h-4.9v3.3H8z" fill="#8B92F7"/></svg>
-  </div>
+<div id="app"></div>
+<div class="boot" aria-label="Loading FlowWorks">
+  <svg viewBox="0 0 24 24" width="36" height="36"><rect width="24" height="24" rx="7" fill="#1B1B1F"/><path d="M8 6.5h8.5v2.6h-5.7v2.5h4.9v2.6h-4.9v3.3H8z" fill="#8B92F7"/></svg>
 </div>
 <script>
   // If the app module cannot load (no connection to the libraries), say so plainly instead of a blank page.
