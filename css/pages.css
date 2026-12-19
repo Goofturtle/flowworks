@@ -1,0 +1,57 @@
+/* Screen-specific styles for the core pages and Fleet. Workflow folders add their own small style files. */
+
+/* ---------- map ---------- */
+.map{position:relative;width:100%;height:100%;min-height:120px;background:var(--bg-2)}
+.map .map-el{position:absolute;inset:0;width:100%;height:100%}
+.map-load{position:absolute;inset:0;border-radius:0}
+.map .maplibregl-ctrl-attrib{background:color-mix(in srgb,var(--bg-1) 78%,transparent);color:var(--tx-3);font:11px/1.5 var(--font);padding:1px 6px;border-radius:6px 0 0 0}
+.map .maplibregl-ctrl-attrib a{color:var(--tx-2)}
+.fw-popup .maplibregl-popup-content{background:var(--bg-4);color:var(--tx-1);border-radius:12px;box-shadow:var(--sh-pop);padding:12px 14px;font:13.5px/1.45 var(--font);display:block}
+.fw-popup .maplibregl-popup-tip{border-top-color:var(--bg-4);border-bottom-color:var(--bg-4)}
+.mp-title{font-weight:600;font-size:14px;line-height:1.35}
+.mp-sub{color:var(--tx-2);font-size:12.5px;line-height:1.45;margin-top:1px}
+.mp-row{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:12.5px;line-height:1.45;color:var(--tx-2)}
+.map-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.map-ctrl{position:absolute;z-index:3;display:flex;gap:6px}
+.map-ctrl.tr{top:12px;right:12px;flex-direction:column;align-items:flex-end}
+.map-ctrl.tl{top:12px;left:12px}
+.map-ctrl .btn-secondary,.map-ctrl .seg{background:var(--bg-2);box-shadow:var(--sh-pop);border-color:transparent}
+.map-ctrl .btn-secondary:hover{background:var(--bg-3)}
+.map-panel{position:absolute;z-index:3;top:12px;left:12px;bottom:12px;width:330px;max-width:calc(100% - 24px);display:flex;flex-direction:column;background:var(--bg-1);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--sh-pop);overflow:hidden;animation:fade-up .4s var(--ease-out) both}
+.map-panel.closed{bottom:auto}
+
+/* ---------- home ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.task-row{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;margin:0 -10px;border-radius:9px;transition:background var(--d-1);min-width:0}
+.task-row:hover{background:var(--bg-2)}
+.task-check{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--tx-4);color:transparent;flex:none;transition:background var(--d-1),box-shadow var(--d-1),color var(--d-1),transform .3s var(--spring)}
+.task-check:hover{box-shadow:inset 0 0 0 1.5px var(--tx-2)}
+.task-check[aria-checked="true"]{background:var(--ok);box-shadow:none;color:var(--bg-1);transform:scale(1.06)}
+.task-done{color:var(--tx-3);text-decoration:line-through;text-decoration-color:var(--tx-4)}
+.feed-row{display:flex;gap:12px;padding:10px 0;min-width:0}
+.feed-row+.feed-row{border-top:1px solid var(--line)}
+.feed-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bg-3);color:var(--tx-2);flex:none}
+.tile{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;border:1px solid var(--line);transition:background var(--d-1),border-color var(--d-1),transform var(--d-2) var(--ease-out);min-width:0;text-align:left}
+.tile:hover{background:var(--bg-2);border-color:var(--line-2);transform:translateY(-2px)}
+.tile-desc{color:var(--tx-3);font-size:13px;line-height:1.5}
+.launch{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fleet-now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 40px;align-items:stretch}
+@container page (max-width:860px){.fleet-now{grid-template-columns:minmax(0,1fr)}}
+.kv-row{display:flex;gap:28px;flex-wrap:wrap}
+
+/* ---------- changelog ---------- */
+.log-item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 24px;padding:24px 0;border-top:1px solid var(--line)}
+.log-item:first-child{border-top:0}
+.prose{font-size:15px;line-height:1.65;color:var(--tx-1);max-width:68ch}
+.prose h2{font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.015em;margin:28px 0 8px}
+.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 12px}
+.prose ul{list-style:none;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}
+.prose li{position:relative;padding-left:18px}
+.prose li::before{content:"";position:absolute;left:4px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--tx-3)}
+@container page (max-width:620px){.log-item{grid-template-columns:minmax(0,1fr)}}
+
+.map .maplibregl-ctrl.maplibregl-ctrl-attrib{background:transparent;color:var(--tx-4);font:11px/1.6 var(--font);padding:0 6px;margin:0}
+.map .maplibregl-ctrl.maplibregl-ctrl-attrib a{color:var(--tx-3);text-decoration:none}
+
+label.task-row:focus-within{box-shadow:inset 0 0 0 2px var(--focus);border-radius:8px}

@@ -1,0 +1,215 @@
+/* Accounting. Fusion parts: Origin report panel (O8) as the Finance hero, Mercury Books open columns (M2), Mercury
+   tables (M4) and figures (M1), Origin round tiles (O6) and summary strips (O1), Dovetail tinted tags (D5).
+   Tokens only. Colour: periwinkle for data series and selection, status colours on status marks only. */
+
+/* ---------- the shared period control in the header ---------- */
+.ac-per{max-width:220px}
+.ac-per .trunc{max-width:170px}
+@media (max-width:1240px){.ac-kinds{display:none}}
+@media (max-width:1000px){.ac-export .ac-lbl{display:none}.ac-export{width:32px;padding:0}}
+
+/* ---------- page skeleton ---------- */
+.ac-page .sec-head{flex-wrap:wrap;row-gap:4px}
+.ac-page .sec-sub{font-size:13px;color:var(--tx-3)}
+.page-in.ac-page,.ac-set>.page-in{width:100%}
+.ac-more{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.3;font-weight:500;color:var(--tx-2);padding:6px 8px;margin:-6px -8px -6px auto;border-radius:var(--r-2);transition:background var(--d-1),color var(--d-1)}
+.ac-more:hover{background:var(--bg-3);color:var(--tx-1)}
+.ac-dot-link{text-decoration:underline dotted var(--tx-4);text-underline-offset:4px;transition:text-decoration-color var(--d-1)}
+a:hover .ac-dot-link,a.ac-dot-link:hover{text-decoration-color:var(--tx-2)}
+
+/* the opening figure (Mercury M1): label, 40 px number, one grey line */
+.ac-fighead{display:flex;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;min-width:0}
+.ac-fig-sub{font-size:14px;line-height:1.5;color:var(--tx-2);max-width:760px}
+.ac-intro-r{flex-wrap:wrap;justify-content:flex-end}
+.ac-fighead .stat-value .t3{font-size:20px;letter-spacing:-.01em;font-weight:400}
+
+/* older one-line intro, kept for pages that still use it */
+.ac-intro{display:flex;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;min-width:0}
+.ac-intro h1{font-size:26px;line-height:1.25;font-weight:500;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.ac-intro p{font-size:14px;line-height:1.5;max-width:720px}
+.ac-of{font-size:20px;font-weight:400;letter-spacing:-.01em}
+.ac-g14{gap:14px}
+.ac-search{width:240px}
+.link-q{transition:color var(--d-1)}
+.link-q:hover{text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:3px}
+
+/* ---------- Finance hero: Origin's report panel (O8) ---------- */
+.ac-hero{padding:26px 28px 18px;display:flex;flex-direction:column;gap:6px}
+.ac-hero-head{display:flex;align-items:center;gap:12px;min-height:28px;flex-wrap:wrap}
+.ac-keys{flex-wrap:wrap;justify-content:flex-end}
+.gap-16{gap:16px}
+.key i.sq{border-radius:3px}
+.key i.dash{width:16px;height:0;border-radius:0;border-top:1.5px dashed var(--tx-1)}
+.ac-attn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 12px;border-radius:var(--r-pill);background:var(--bg-3);font-size:13px;line-height:1.3;color:var(--tx-2);transition:background var(--d-1),color var(--d-1)}
+.ac-attn:hover{background:var(--bg-4);color:var(--tx-1)}
+.ac-attn .num{color:var(--tx-1)}
+.ac-hero-fig{display:flex;flex-direction:column;gap:4px;margin:8px 0 8px}
+.ac-chart .ac-mon{cursor:pointer}
+.ac-chart .ac-mon .bar-r{opacity:.75;transition:opacity var(--d-2)}
+[data-theme="dark"] .ac-chart .ac-mon .bar-r{opacity:.5}
+.ac-chart .ac-mon.on .bar-r{opacity:1}
+.ac-chart .ac-mon.hov .bar-r{opacity:.8}
+.ac-chart .ac-mon.on.hov .bar-r{opacity:1}
+.ac-chart .axis.on{fill:var(--tx-1);font-weight:500}
+.ac-chart .axis{font-size:12px}
+.ac-brush{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1;transition:x .24s var(--ease),width .24s var(--ease)}
+.ac-pline{fill:none;stroke:var(--tx-1);stroke-width:1.5;stroke-dasharray:4 4;opacity:.85;animation:fade .6s .5s var(--ease) both}
+.ac-pdot{fill:var(--tx-1);stroke:var(--bg-2);stroke-width:2;animation:fade .4s .6s var(--ease) both;pointer-events:none}
+
+/* ---------- Mercury Books open columns (M2) ---------- */
+.ac-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+@container page (max-width:960px){.ac-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-cols>:nth-child(3){grid-column:1/-1}}
+@container page (max-width:640px){.ac-cols{grid-template-columns:minmax(0,1fr)}}
+.ac-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ac-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;color:var(--tx-1);border-radius:var(--r-2);padding:0 8px;margin:0 -8px;transition:background var(--d-1)}
+.ac-col-head:hover{background:var(--bg-3)}
+.ac-col-head h2{font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.ac-col-head svg{color:var(--tx-3)}
+.ac-ledger{display:flex;flex-direction:column}
+.ac-ledger+.ac-ledger{margin-top:-6px}
+.ac-lrow{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:44px;padding:6px 8px;margin:0 -8px;border-radius:var(--r-2);font-size:14px;line-height:1.4;min-width:0;transition:background var(--d-1)}
+.ac-lrow.barred{padding-top:10px;padding-bottom:12px}
+a.ac-lrow:hover{background:var(--bg-3)}
+.ac-lrow+.ac-lrow{box-shadow:0 -1px 0 var(--line)}
+a.ac-lrow:hover+.ac-lrow{box-shadow:none}
+.ac-lrow-in{gap:12px;min-width:0}
+.ac-lrow .dot{margin-right:8px;vertical-align:1px}
+.ac-pct{width:44px;text-align:right}
+.ac-lbar{position:relative;overflow:visible}
+.ac-lbar>i{background:var(--data-1)}
+.ac-lbar>b{position:absolute;top:-3px;bottom:-3px;width:1.5px;border-radius:1px;background:var(--tx-2);z-index:1}
+
+/* ---------- tables in the reading column (Mercury M4) ---------- */
+.ac-tbl .tbl th:first-child,.ac-tbl .tbl td:first-child{padding-left:0}
+.ac-tbl .tbl th:last-child,.ac-tbl .tbl td:last-child{padding-right:0}
+.ac-tbl .tbl-foot{padding:0}
+.ac-tbl .tbl td .row-act{margin-right:-4px}
+.ac-pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:var(--r-pill);background:var(--bg-3);font-size:12.5px;line-height:1.3;font-weight:500;color:var(--tx-2);font-variant-numeric:tabular-nums}
+.ac-pill.warn{background:var(--warn-bg);color:var(--warn)}
+.ac-pill.bad{background:var(--bad-bg);color:var(--bad)}
+.ac-pill.ok{background:var(--ok-bg);color:var(--ok)}
+.ac-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--g) 18%,transparent);color:color-mix(in srgb,var(--g) 50%,var(--tx-1));font-size:13px;line-height:1.3;font-weight:500;white-space:nowrap}
+[data-theme="light"] .ac-tag{background:color-mix(in srgb,var(--g) 12%,transparent)}
+.ac-mini{display:flex;align-items:center;gap:10px;min-width:0;justify-content:flex-end}
+.ac-mini .bar{flex:1;min-width:44px;max-width:88px}
+.ac-mini .num{min-width:48px;text-align:right;color:var(--tx-2)}
+.ac-mini.warn .bar>i{background:var(--warn)}
+.ac-sub-num{display:flex;flex-direction:column;align-items:flex-end}
+
+/* editable hour cells: quiet until touched */
+.ac-cell{width:76px;height:30px;padding:0 8px;margin:0 -9px 0 0;text-align:right;background:transparent;border:1px solid transparent;border-radius:var(--r-2);font-size:14px;line-height:1.3;color:var(--tx-1);transition:background var(--d-1),border-color var(--d-1)}
+.ac-cell:hover{background:var(--bg-3)}
+.ac-cell:focus{outline:none;background:var(--bg-3);border-color:var(--accent)}
+
+/* ---------- region tiles with a utilization ring (Revenue) ---------- */
+.ac-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@container page (max-width:760px){.ac-tiles{grid-template-columns:minmax(0,1fr)}}
+.ac-tile{display:flex;flex-direction:column;gap:16px}
+.ac-tile-body{display:flex;align-items:center;gap:20px;min-width:0}
+.ac-tile .ring-in{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ac-tile .stat-value{font-size:24px}
+.ac-tile.on{box-shadow:inset 0 0 0 1px var(--accent)}
+a.ac-tile:hover{background:var(--bg-3)}
+
+/* ---------- the toolbar row above a hand-built table ---------- */
+.ac-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:32px}
+
+/* ---------- edge-to-edge pages (Expenses, Vehicles & fuel, Documents) ---------- */
+.ac-top{display:flex;flex-direction:column;gap:24px;padding:8px 32px 24px}
+@container page (max-width:900px){.ac-top{padding:8px 24px 24px}}
+.ac-top .strip{max-width:760px}
+.ac-what{display:block;max-width:420px}
+.ac-break{word-break:break-all}
+
+/* documents: drop area beside the time-card grid */
+.ac-docs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:stretch}
+.ac-docs-grid .dropzone{height:100%;min-height:200px}
+.ac-folder{margin-top:6px}
+@container page (max-width:900px){.ac-docs-grid{grid-template-columns:minmax(0,1fr)}}
+.ac-tc{display:flex;flex-direction:column;gap:6px}
+.ac-tc-row{display:grid;grid-template-columns:92px repeat(8,minmax(0,1fr));gap:6px;align-items:center;min-height:30px}
+.ac-tc-head span{text-align:center;white-space:nowrap;font-size:12px}
+.ac-tc-cell{display:grid;place-items:center;height:30px;border-radius:var(--r-2);color:var(--accent);transition:transform var(--d-2) var(--ease),background var(--d-1)}
+.ac-tc-cell:hover{transform:translateY(-1px)}
+.ac-tc-cell.recorded{background:var(--accent-bg)}
+.ac-tc-cell.recorded:hover{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.ac-tc-cell.waiting{background:var(--warn-bg);color:var(--warn)}
+.ac-tc-cell.missing{box-shadow:inset 0 0 0 1px var(--line-2)}
+.ac-tc-key{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.ac-tc-key i{width:10px;height:10px;border-radius:3px}
+@container page (max-width:620px){.ac-tc-row{grid-template-columns:72px repeat(8,minmax(0,1fr));gap:4px}}
+
+/* ---------- setup and settings ---------- */
+.ac-card-tbl{overflow:hidden}
+.ac-card-tbl .tbl th{background:transparent}
+.ac-card-tbl .tbl th:first-child,.ac-card-tbl .tbl td:first-child{padding-left:16px}
+.ac-card-tbl .tbl th:last-child,.ac-card-tbl .tbl td:last-child{padding-right:12px}
+.ac-card-tbl .set-add{border-top:1px solid var(--line)}
+.ac-wrap{white-space:normal;max-width:360px}
+.ac-code{width:44px;flex:none}
+.ac-set-wrap{flex-wrap:wrap}
+
+/* attention: the count over the groups */
+.ac-att-page{max-width:880px}
+
+@media (prefers-reduced-motion:reduce){.ac-pline,.ac-pdot{animation:fade .12s both}.ac-brush{transition:none}}
+.ac-tbl-top{margin-top:12px}
+.ac-att-foot{display:inline-flex;margin:8px 0 0 -8px}
+.ac-strip-row{align-items:center;flex-wrap:wrap}
+.ac-strip-row .strip{flex:1;min-width:0;max-width:760px}
+.ac-file{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:var(--r-2);background:var(--bg-3);color:var(--tx-2)}
+.ac-file.image{background:color-mix(in srgb,var(--data-5) 18%,transparent);color:var(--data-5)}
+.ac-file.file-spreadsheet{background:color-mix(in srgb,var(--data-2) 18%,transparent);color:var(--data-2)}
+.ac-file.file-text{background:color-mix(in srgb,var(--data-1) 18%,transparent);color:var(--data-1)}
+.ac-docs-grid>.card{display:flex;flex-direction:column}
+/* rows that carry a sub-line get Mercury's taller pitch (52) so the two lines breathe */
+.ac-page .tbl td{padding-top:8px;padding-bottom:8px}
+.ac-page .tbl .cell-sub{margin-top:1px}
+
+
+/* ---------- Origin allocation bar (O5) in a card: Vehicles & fuel ---------- */
+.ac-alloc-card{padding:24px 24px 20px;display:flex;flex-direction:column;gap:20px}
+.ac-alloc{display:flex;flex-direction:column;gap:20px}
+.ac-alloc-bar{display:flex;gap:4px;height:32px}
+.ac-alloc-bar>i{display:block;min-width:6px;border-radius:8px;transform-origin:left;animation:ac-grow .6s var(--ease) both}
+@keyframes ac-grow{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+.ac-alloc-key{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
+.ac-alloc-cell{display:flex;flex-direction:column;gap:4px;padding:0 20px;min-width:0}
+.ac-alloc-cell:first-child{padding-left:0}
+.ac-alloc-cell+.ac-alloc-cell{box-shadow:inset 1px 0 0 var(--line)}
+.ac-alloc-cell .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.ac-alloc-val{font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
+@container page (max-width:820px){.ac-alloc-key{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.ac-alloc-cell:nth-child(3){padding-left:0;box-shadow:none}}
+.ac-permile{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.ac-permile-v{font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.02em}
+
+/* ---------- Origin donut with round category tiles (O9, O10): Expenses ---------- */
+.ac-donut-card{padding:24px 24px 20px;display:flex;flex-direction:column;gap:16px}
+.ac-donut-card .ac-more{margin-left:auto}
+.ac-donut-body{display:grid;grid-template-columns:188px minmax(0,1fr);gap:40px;align-items:center}
+.ac-donut-mid{align-items:center;gap:2px}
+.ac-donut-fig{font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
+.ac-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;max-width:760px}
+.ac-cat{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px;margin:0 -8px;border-radius:var(--r-2);text-align:left;font-size:14px;line-height:1.4;color:var(--tx-1);min-width:0;transition:background var(--d-1)}
+.ac-cat:not(:disabled):hover{background:var(--bg-3)}
+.ac-cat.on{background:var(--accent-bg)}
+.ac-cat:disabled{cursor:default;opacity:1}
+@container page (max-width:760px){.ac-donut-body{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}.ac-cats{width:100%}}
+@container page (max-width:560px){.ac-cats{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- billable share per region: Hours ---------- */
+.ac-hbars{padding:24px 24px 16px;display:flex;flex-direction:column;gap:8px}
+.ac-hbars>header{margin-bottom:8px;flex-wrap:wrap;row-gap:8px}
+.ac-sq-pale{background:var(--accent-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+.key i.ac-tick-key{width:2px;height:12px;border-radius:1px;background:var(--tx-2)}
+.ac-hrow{display:grid;grid-template-columns:200px minmax(0,1fr) 64px;gap:24px;align-items:center;min-height:56px}
+.ac-hrow+.ac-hrow{box-shadow:0 -1px 0 var(--line)}
+.ac-hrow-name{min-width:0}
+.ac-hbar{display:block;min-width:0}
+.ac-hbar-track{position:relative;display:block;width:var(--w);height:24px;border-radius:7px;background:var(--accent-bg);transform-origin:left;animation:ac-grow .6s var(--ease) both}
+.ac-hbar-track>i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--data-1);transform-origin:left;animation:ac-grow .7s var(--ease) both}
+.ac-hbar-track>b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--tx-2)}
+.ac-hrow-v{font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em;text-align:right}
+.ac-hrow-v.warn{color:var(--warn)}
+@container page (max-width:760px){.ac-hrow{grid-template-columns:130px minmax(0,1fr) 52px;gap:16px}}
+@media (prefers-reduced-motion:reduce){.ac-alloc-bar>i,.ac-hbar-track,.ac-hbar-track>i{animation:fade .12s both}}

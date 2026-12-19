@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>FlowWorks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6.5' fill='%230B0B0D'/%3E%3Cpath d='M8 6.5h8.5v2.6h-5.7v2.5h4.9v2.6h-4.9v3.3H8z' fill='%238B92F7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/engine.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/art.css">
+<!-- one style file per new workflow, each owned by that workflow alone -->
+<link rel="stylesheet" href="css/timecard.css">
+<link rel="stylesheet" href="css/ap.css">
+<link rel="stylesheet" href="css/expenses.css">
+<link rel="stylesheet" href="css/hr.css">
+<link rel="stylesheet" href="css/crm.css">
+<link rel="stylesheet" href="css/capture.css">
+<link rel="stylesheet" href="css/builds.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/search.css">
+<script defer src="vendor/lucide-0.469.0.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <div class="boot" aria-label="Loading FlowWorks">
+    <svg viewBox="0 0 24 24" width="36" height="36"><rect width="24" height="24" rx="7" fill="#1B1B1F"/><path d="M8 6.5h8.5v2.6h-5.7v2.5h4.9v2.6h-4.9v3.3H8z" fill="#8B92F7"/></svg>
+  </div>
+</div>
+<script>
+  // If the app module cannot load (no connection to the libraries), say so plainly instead of a blank page.
+  window.addEventListener('error', function (e) {
+    if (window.__fwReady) return;
+    var el = document.querySelector('.boot');
+    if (el && e && e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
+      el.insertAdjacentHTML('beforeend', '<p class="boot-msg">Could not load a library. Check the connection and reload.</p>');
+    }
+  }, true);
+</script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

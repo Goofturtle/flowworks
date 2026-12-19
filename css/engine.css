@@ -1,0 +1,134 @@
+/* Layouts shared by workflow pages. Record tables: Mercury (M4). Drawer content: Mercury (M5).
+   Settings: FLORA (F13) with Linear toggle blocks (L5). Uploads: FLORA (F9, F10). Triage: Origin (O5). */
+.screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;height:100%}
+.page-body.fill{overflow:hidden;display:flex;flex-direction:column}
+.page-body.fill>.screen{height:auto}
+
+/* ---------- record table page ---------- */
+.coll{display:flex;flex-direction:column;min-width:0;padding-bottom:88px}
+.coll>.toolbar>.ml-auto:empty{display:none}
+@container page (min-width:621px) and (max-width:760px){.coll>.toolbar{column-gap:5px}.coll>.toolbar>.tbtn{padding-inline:8px}.coll>.toolbar>.seg:first-child .seg-item{padding-inline:7px}}
+
+/* ---------- drawer content (Mercury M5) ---------- */
+.d-type{margin-bottom:-12px}
+.d-head{display:flex;align-items:flex-start;gap:14px}
+.d-title{font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.d-sub{color:var(--tx-2);font-size:14px;line-height:1.45;margin-top:2px}
+.d-actions{display:flex;flex-wrap:wrap;gap:8px}
+.d-sec{border-top:1px solid var(--line);padding-top:20px}
+.d-sec .sec-head{margin-bottom:8px}
+.drawer-tsep{width:1px;height:18px;background:var(--line-2);margin:0 4px}
+.drawer-head .row.gap-4:empty{display:none}
+.timeline{display:flex;flex-direction:column}
+.tl-item{position:relative;display:flex;gap:12px;padding:0 0 16px 0;min-width:0}
+.tl-item::before{content:"";position:absolute;left:7px;top:20px;bottom:0;width:1px;background:var(--line-2)}
+.tl-item:last-child::before{display:none}
+.tl-dot{width:15px;height:15px;border-radius:50%;background:var(--bg-2);box-shadow:inset 0 0 0 1.5px var(--tx-4);flex:none;margin-top:3px;display:grid;place-items:center}
+.tl-dot.on{box-shadow:none;background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- list + detail (drivers, messages, notes, wiki): FLORA's list column (F6) ---------- */
+.md{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);flex:1;min-height:0;min-width:0}
+.md-list{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--bg-1);border-radius:var(--r-3) var(--r-3) 0 0;margin-left:16px}
+[data-theme="light"] .md-list{box-shadow:inset 0 0 0 1px var(--line)}
+.md-tools{display:flex;flex-direction:column;gap:8px;padding:12px;flex:none}
+.md-scroll{flex:1;overflow:auto;min-height:0;padding:4px 8px 8px}
+.md-item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 10px;border-radius:10px;text-align:left;transition:background var(--d-1);min-width:0}
+.md-item:hover{background:var(--bg-2)}
+.md-item[aria-current="true"]{background:var(--bg-3)}
+[data-theme="light"] .md-item[aria-current="true"]{background:var(--bg-5)}
+.md-group{padding:12px 10px 4px;font-size:12px;line-height:1.4;font-weight:500;color:var(--tx-3)}
+.md-main{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto}
+.md-main>.page-in{width:100%}
+@container page (max-width:760px){
+  .md{grid-template-columns:minmax(0,1fr)}
+  .md-list{margin:0 12px}
+  .md.has-open .md-list{display:none}
+  .md:not(.has-open) .md-main{display:none}
+}
+.md-back,.btn.md-back{display:none}
+@container page (max-width:760px){.md-back,.btn.md-back{display:inline-flex}}
+
+/* A single inset surface for a collection and the selected item. */
+.md.md-frame{margin:8px 32px 28px;overflow:hidden;border-radius:var(--r-3);box-shadow:0 0 0 1px var(--line);background:var(--bg-2)}
+.md.md-frame>.md-list{margin:0;border-radius:0;background:var(--bg-1);box-shadow:inset -1px 0 0 var(--line)}
+.md-frame .md-tools{padding:16px;gap:12px}
+.md-frame .md-scroll{padding:0 10px 12px}
+.md-frame .md-item[aria-current="true"]{background:var(--accent-bg)}
+@container page (max-width:960px){.md.md-frame{margin:6px 20px 20px}}
+@container page (max-width:760px){.md.md-frame{margin:4px 16px 16px}.md.md-frame>.md-list{box-shadow:none}}
+
+/* ---------- settings (FLORA F13 + Linear L5 toggle blocks) ---------- */
+.settings{gap:0;max-width:824px}
+.settings.indexed{max-width:968px;padding-top:0}
+.set-heading{position:sticky;top:0;background:var(--bg-0);z-index:3;display:flex;align-items:center;gap:14px;padding:12px 0 16px}
+.set-heading h2{font-size:22px;font-weight:500;line-height:1.3;letter-spacing:-.015em;margin-right:auto}
+.set-summary{margin:8px 0 28px}
+.indexed .set-sec{scroll-margin-top:76px}
+.settings .set-sec>.col>p,.settings .set-row .w5{font-size:14px}
+@container page (max-width:900px){.settings.indexed{padding-inline:24px}}
+@container page (max-width:540px){.set-heading{gap:8px}.set-heading h2{font-size:19px}.settings.indexed{padding-inline:16px}.set-heading .art-tile{display:none}}
+.set-sec{display:flex;flex-direction:column;gap:12px;padding:32px 0 0}
+.set-sec:first-of-type{padding-top:0}
+.set-sec>.col:first-child{gap:2px}
+.set-card{border-radius:var(--r-3);background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--card-line)}
+.set-row{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 16px;min-width:0}
+.set-row+.set-row{border-top:1px solid var(--line)}
+.set-row .input{width:120px}
+.set-add{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.set-card>.set-add:first-child{border-top:0}
+
+/* ---------- uploads and imports (FLORA F9) ---------- */
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:124px;padding:28px 24px;text-align:center;border:1px dashed var(--line-3);border-radius:var(--r-3);transition:background var(--d-2),border-color var(--d-2),transform var(--d-2) var(--ease)}
+.dropzone .empty-icon{width:36px;height:36px;border-radius:var(--r-2);background:var(--bg-3);color:var(--tx-2);margin-bottom:6px}
+.dropzone .empty-title{font-size:14px;font-weight:500}
+.dropzone .empty-body{font-size:12.5px;color:var(--tx-3)}
+.dropzone.over{background:var(--accent-bg);border-color:var(--accent);transform:scale(1.006)}
+.dropzone.compact{padding:20px}
+.steps{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.3;font-weight:500;color:var(--tx-3);white-space:nowrap}
+.step-n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line-3);font-variant-numeric:tabular-nums}
+.step.cur{color:var(--tx-1)}
+.step.cur .step-n{background:var(--primary-bg);color:var(--primary-tx);box-shadow:none}
+.step.done .step-n{background:var(--accent-bg);color:var(--accent);box-shadow:none}
+.step-line{width:28px;height:1px;background:var(--line-3)}
+.apply-bar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--bg-0);border-top:1px solid var(--line)}
+.source{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;min-width:0}
+.source+.source{border-top:1px solid var(--line)}
+.source-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-2);background:var(--bg-3);color:var(--tx-2);flex:none}
+
+/* ---------- one-at-a-time queue (Origin O5: one card in the middle, one confirm button) ---------- */
+.triage{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);flex:1;min-height:0}
+.triage-list{display:flex;flex-direction:column;min-height:0;background:var(--bg-1);border-radius:var(--r-3) var(--r-3) 0 0;margin-left:16px}
+[data-theme="light"] .triage-list{box-shadow:inset 0 0 0 1px var(--line)}
+.triage-main{overflow:auto;min-height:0;padding:24px 24px 96px}
+.triage-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.triage-card{position:relative;border-radius:var(--r-4);background:var(--bg-2);padding:28px 24px 24px;box-shadow:inset 0 0 0 1px var(--card-line),var(--sh-sheet);overflow:hidden}
+.triage-prog{position:absolute;left:0;right:0;top:0;height:3px;background:var(--bg-3)}
+.triage-prog>i{display:block;height:100%;background:var(--accent);transition:width .4s var(--ease)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border-radius:var(--r-3);background:var(--bg-2);text-align:left;transition:background var(--d-1),transform var(--d-1);min-width:0;box-shadow:inset 0 0 0 1px var(--card-line)}
+.opt:hover{background:var(--bg-3)}
+.opt:active{transform:scale(.99)}
+.opt.primary{background:var(--primary-bg);color:var(--primary-tx)}
+.opt.primary .t3,.opt.primary svg{color:inherit;opacity:.7}
+.opt.primary .kbd{background:rgba(0,0,0,.1);color:inherit;box-shadow:none}
+[data-theme="light"] .opt.primary .kbd{background:rgba(255,255,255,.2)}
+.opt.primary:hover{opacity:.92}
+.opt .kbd{flex:none}
+@container page (max-width:760px){.triage{grid-template-columns:minmax(0,1fr)}.triage-list{display:none}}
+
+/* ---------- attention rows (grouped problems with one action): Origin round icon tiles (O6) ---------- */
+.att{display:flex;flex-direction:column}
+.att-row{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 12px;margin:0 -12px;border-radius:var(--r-3);transition:background var(--d-1);min-width:0;text-align:left;width:calc(100% + 24px)}
+.att-row:hover{background:var(--bg-3)}
+.att-row+.att-row{box-shadow:0 -1px 0 var(--line)}
+.att-row:hover,.att-row:hover+.att-row{box-shadow:none}
+.att-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg-3);color:var(--tx-2);flex:none}
+.att-ic.bad{color:var(--bad);background:var(--bad-bg)}
+.att-ic.warn{color:var(--warn);background:var(--warn-bg)}
+.att-n{font-size:20px;line-height:1.2;font-weight:500;letter-spacing:-.015em;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.units{display:flex;gap:4px;min-width:0;flex-wrap:nowrap}
+.unit{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-1);background:var(--bg-3);font-size:12px;line-height:1.3;font-weight:500;color:var(--tx-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+a.unit:hover{color:var(--tx-1);background:var(--bg-4)}
+.att-open{padding:4px 0 12px 46px;display:flex;flex-direction:column}
+.att-item{display:flex;align-items:center;gap:12px;min-height:38px;padding:4px 10px;margin:0 -10px;border-radius:var(--r-2);font-size:14px;line-height:1.4;min-width:0;transition:background var(--d-1)}
+.att-item:hover{background:var(--bg-3)}

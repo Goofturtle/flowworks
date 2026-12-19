@@ -1,0 +1,288 @@
+/* Fleet Management: overview, map, drivers, shop, documents, queue, import, setup. Tokens only, no new colours. */
+
+/* ---------- overview: Mercury Books home (M2) open columns ---------- */
+.fl-ov{gap:32px;padding-top:0}
+.fl-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.fl-two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px}
+@container page (max-width:960px){.fl-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-cols>:nth-child(3){grid-column:1/-1}}
+@container page (max-width:760px){.fl-cols,.fl-two{grid-template-columns:minmax(0,1fr);gap:40px}}
+.fl-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.fl-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;color:var(--tx-1);border-radius:var(--r-2);padding:0 6px;margin:0 -6px;transition:background var(--d-1)}
+a.fl-col-head:hover{background:var(--bg-3)}
+.fl-col-head h2{font-size:19px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.fl-col-head svg{color:var(--tx-3)}
+.fl-col-head.static{justify-content:flex-start}
+.fl-ledger{display:flex;flex-direction:column;margin-top:-4px}
+.fl-lrow{display:flex;align-items:center;gap:10px;min-height:38px;font-size:14px;line-height:1.4;min-width:0;padding:0 8px;margin:0 -8px;border-radius:var(--r-2);transition:background var(--d-1)}
+.fl-lrow:hover{background:var(--bg-3)}
+.fl-lrow+.fl-lrow{box-shadow:0 -1px 0 var(--line)}
+.fl-lrow:hover+.fl-lrow{box-shadow:none}
+.fl-lrow .sw{width:8px;height:8px;border-radius:50%;flex:none}
+.fl-pct{width:40px;text-align:right}
+.fl-dotlink{text-decoration:underline dotted var(--tx-4);text-underline-offset:4px}
+.fl-lrow:hover .fl-dotlink{text-decoration-color:var(--tx-2)}
+.fl-ov .stack{border-radius:5px}
+.fl-ov .dotgrid{gap:14px}
+.fl-lrow.fl-lbar{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:14px}
+.fl-lbar>.row{width:100%}
+.fl-brow{display:flex;flex-direction:column;gap:10px;padding:12px 8px;margin:0 -8px;border-radius:var(--r-2);transition:background var(--d-1)}
+.fl-brow:hover{background:var(--bg-3)}
+.fl-bnum{font-size:20px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.fl-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px;margin:0 -8px;border-radius:var(--r-2);min-width:0;transition:background var(--d-1)}
+a.fl-row:hover{background:var(--bg-3)}
+.fl-row+.fl-row{box-shadow:0 -1px 0 var(--line)}
+a.fl-row:hover+.fl-row{box-shadow:none}
+
+.fl-mapcard{position:relative;height:clamp(312px,39vh,440px);border-radius:var(--r-4);overflow:hidden;background:var(--bg-2)}
+@container page (max-width:760px){.fl-mapcard{height:380px}}
+.fl-mapcard>.map{position:absolute;inset:0}
+.fl-mapbar{position:absolute;z-index:3;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:8px;pointer-events:none;flex-wrap:wrap}
+.fl-mapbar>*{pointer-events:auto}
+.fl-mapbar .seg{background:var(--bg-4);box-shadow:var(--sh-pop)}
+.fl-mapbar .seg .seg-ind{background:var(--bg-5)}
+.fl-float.btn{background:var(--bg-4);box-shadow:var(--sh-pop)}
+.fl-float.btn:hover{background:var(--bg-5)}
+.fl-rbtn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg-4);color:var(--tx-1);box-shadow:var(--sh-pop);transition:background var(--d-1);flex:none}
+.fl-rbtn:hover,.fl-rbtn[aria-pressed="true"]{background:var(--bg-5)}
+.fl-maplegend{position:absolute;z-index:3;left:16px;bottom:16px;display:flex;align-items:center;gap:16px;height:36px;padding:0 14px;border-radius:var(--r-pill);background:var(--bg-4);box-shadow:var(--sh-pop);font-size:13px;line-height:1.3;color:var(--tx-2);white-space:nowrap}
+.fl-maplegend span{display:inline-flex;align-items:center;gap:7px}
+.fl-maplegend b{font-weight:600;color:var(--tx-1)}
+.fl-maplegend i{width:8px;height:8px;border-radius:50%;flex:none}
+.fl-maplegend i.ok{background:var(--ok)} .fl-maplegend i.st{background:var(--tx-2)} .fl-maplegend i.off{background:var(--bad)}
+.fl-maplegend i.hollow{background:none;box-shadow:inset 0 0 0 1.5px var(--tx-3)}
+
+/* ---------- map page: full-bleed map (AM2), floating list (M4 rows), place card (AM3) ---------- */
+.fl-map{position:relative;flex:1;min-height:0}
+.fl-map>.map{position:absolute;inset:0}
+.fl-panel{position:absolute;z-index:4;top:16px;left:16px;bottom:16px;width:360px;display:flex;flex-direction:column;min-height:0;border-radius:var(--r-4);background:color-mix(in srgb,var(--bg-2) 96%,transparent);backdrop-filter:blur(12px);box-shadow:var(--sh-pop);overflow:hidden;animation:fade-up .26s var(--ease) both}
+@container page (max-width:760px){.fl-panel{width:300px;top:12px;left:12px;bottom:12px}}
+.fl-panel-head{display:flex;flex-direction:column;gap:12px;padding:16px 16px 12px;flex:none}
+.fl-panel-head .input{min-width:0;flex:1 1 0;background:var(--bg-3)}
+.fl-panel-head .seg{width:100%;background:var(--bg-1)}
+.fl-panel-head .seg-item{flex:1;justify-content:center;padding:0 4px}
+.fl-panel-list{flex:1;overflow:auto;min-height:0;padding:0 8px 8px;box-shadow:inset 0 1px 0 var(--line)}
+.fl-vrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px;border-radius:10px;text-align:left;min-width:0;transition:background var(--d-1)}
+.fl-vrow:first-child{margin-top:8px}
+.fl-vrow:not(.static):hover{background:var(--bg-3)}
+.fl-vrow[aria-current="true"]{background:var(--accent-bg)}
+.fl-live{flex:none;max-width:110px}
+.fl-live .status{gap:6px}
+.fl-showpanel{position:absolute;z-index:4;top:16px;left:16px;background:var(--bg-4);box-shadow:var(--sh-pop)}
+.fl-maptop{position:absolute;z-index:3;top:16px;right:16px;left:16px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.fl-map.has-panel .fl-maptop{left:392px}
+.fl-maptop>*{pointer-events:auto}
+.fl-maptop .seg{background:var(--bg-4);box-shadow:var(--sh-pop)}
+.fl-maptop .seg .seg-ind{background:var(--bg-5)}
+.fl-maplegend.static{position:static}
+.fl-regmenu{display:none}
+@container page (max-width:1100px){.fl-regseg{display:none}.fl-regmenu{display:grid}}
+@container page (max-width:760px){.fl-map.has-panel .fl-maptop{left:auto}.fl-map.has-panel .fl-maplegend{display:none}}
+.fl-zoom{position:absolute;z-index:3;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.fl-zoompair{display:flex;flex-direction:column;width:36px;border-radius:18px;background:var(--bg-4);box-shadow:var(--sh-pop);overflow:hidden}
+.fl-zoompair button{display:grid;place-items:center;height:36px;color:var(--tx-1);transition:background var(--d-1)}
+.fl-zoompair button:hover{background:var(--bg-5)}
+.fl-zoompair button+button{box-shadow:inset 0 1px 0 var(--line-2)}
+.fl-rbtn.sm{width:32px;height:32px;box-shadow:none;background:var(--bg-3)}
+.fl-rbtn.sm:hover{background:var(--bg-4)}
+.fl-rbtn.flat{background:none;color:var(--tx-2)}
+.fl-rbtn.flat:hover{background:var(--bg-3);color:var(--tx-1)}
+/* place card (Apple Maps AM3) */
+.fl-place{display:flex;flex-direction:column;gap:16px;padding:12px 16px 20px;overflow:auto;min-height:0;flex:1}
+.fl-place-top{display:flex;align-items:center;gap:8px}
+.fl-place-title{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;margin-top:-28px;padding:0 40px}
+.fl-place-title h2{font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.fl-place-title p{font-size:13.5px;line-height:1.4;color:var(--tx-2)}
+.fl-place-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fl-pact{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;border-radius:var(--r-3);background:var(--accent-bg);color:var(--accent);font-size:13px;line-height:1.3;font-weight:500;transition:background var(--d-1),transform var(--d-1)}
+.fl-pact:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.fl-pact:active{transform:scale(.97)}
+.fl-pact.primary{background:var(--accent);color:var(--accent-ink,#0B0B0D)}
+.fl-pact.primary:hover{background:color-mix(in srgb,var(--accent) 88%,white)}
+.fl-place .strip-cell{padding:10px 8px}
+.fl-place .vphoto.lg{aspect-ratio:16/10}
+.fl-place-about{display:flex;flex-direction:column}
+.fl-place-about h3{font-size:16px;line-height:1.35;font-weight:600;margin-bottom:4px}
+.fl-kv{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px;line-height:1.4;min-width:0}
+.fl-kv+.fl-kv{box-shadow:0 -1px 0 var(--line)}
+.fl-kv>span{color:var(--tx-3);flex:none}
+.fl-kv>b{margin-left:auto;font-weight:500;min-width:0;text-align:right}
+.fl-kv>b.bad{color:var(--bad)} .fl-kv>b.warn{color:var(--warn)}
+
+/* ---------- drivers: FLORA members table (F13) + Mercury profile sheet (M5) ---------- */
+.fl-hbtn.btn-icon{width:32px;height:32px;border-radius:50%;background:var(--bg-2);color:var(--tx-2)}
+.fl-hbtn.btn-icon:hover{background:var(--bg-3);color:var(--tx-1)}
+.fl-stripwrap{padding:8px 32px 24px}
+@container page (max-width:860px){.fl-stripwrap{padding:4px 24px 20px}}
+@container page (max-width:620px){.fl-stripwrap .strip{grid-auto-flow:row;grid-template-columns:1fr 1fr}.fl-stripwrap .strip-cell+.strip-cell{box-shadow:none}}
+.fl-stripwrap .strip{border-radius:var(--r-3)}
+.fl-stripwrap .strip-cell{padding:14px 16px}
+.fl-drivers .tbl td{height:52px}
+.fl-pcell{min-width:0}
+.fl-person{display:flex;align-items:center;gap:16px;min-width:0}
+.fl-vcard{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--r-3);background:var(--bg-3);min-width:0;transition:background var(--d-1)}
+a.fl-vcard:hover{background:var(--bg-4)}
+.fl-vcard .chev{color:var(--tx-4);transition:transform var(--d-2) var(--ease)}
+a.fl-vcard:hover .chev{transform:translateX(2px);color:var(--tx-2)}
+
+/* ---------- shop: photo cards (Air A2 tiles + Origin strip O1), Mercury tables (M4) ---------- */
+.fl-shop{display:flex;flex-direction:column;min-width:0;padding-bottom:88px}
+.fl-shop .seg .count{margin-left:6px}
+.fl-hint{margin-left:8px}
+.fl-shopgrid{padding:8px 32px 0}
+@container page (max-width:860px){.fl-shopgrid{padding:4px 24px 0}}
+.fl-scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.fl-scard{display:flex;flex-direction:column;border-radius:var(--r-3);background:var(--bg-2);overflow:hidden;min-width:0;box-shadow:inset 0 0 0 1px var(--card-line)}
+.fl-scard-photo{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:var(--bg-3);color:var(--tx-3);overflow:hidden}
+.fl-scard-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
+.fl-scard-photo:hover img{transform:scale(1.03)}
+.fl-scard-tag{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--r-pill);background:rgba(11,11,13,.62);backdrop-filter:blur(8px);color:#F4F4F6;font-size:12.5px;line-height:1.3;font-weight:500;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-scard-body{flex:1;display:flex;flex-direction:column;gap:16px;padding:16px 16px 18px}
+.fl-scard-body>.strip{margin-top:auto}
+.fl-scard-title{font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.005em}
+.fl-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fl-scard .strip-cell{padding:10px 8px}
+.fl-bulk{position:fixed}
+
+/* ---------- documents and import: FLORA upload (F9, F11), Mercury busy dots (M15) ---------- */
+.fl-docs,.fl-charge{display:flex;flex-direction:column;min-width:0}
+.fl-docs-top{display:flex;flex-direction:column;gap:12px;padding:8px 32px 32px}
+@container page (max-width:860px){.fl-docs-top{padding:4px 24px 24px}}
+.fl-info{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--bg-3);font-size:13.5px;line-height:1.45;color:var(--tx-2)}
+.fl-info svg{flex:none}
+.fl-filetile{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-2);background:var(--bg-3);color:var(--tx-2);flex:none}
+.fl-filetile.img{background:color-mix(in srgb,var(--data-5) 18%,transparent);color:var(--data-5)}
+.fl-docs .tbl td{height:52px}
+.fl-progress{position:fixed;z-index:60;top:16px;left:50%;transform:translateX(-50%);width:340px;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:var(--r-3);background:var(--bg-4);box-shadow:var(--sh-pop);font-size:13.5px;line-height:1.4;animation:fade-up .22s var(--ease) both}
+.fl-progress-bar{height:3px;border-radius:2px;background:var(--bg-5);overflow:hidden}
+.fl-progress-bar>i{display:block;height:100%;background:var(--accent);transform-origin:left;transition:transform 1.25s var(--ease)}
+.fl-import{max-width:824px;gap:32px;padding-top:8px}
+.fl-review{border-radius:var(--r-3);background:var(--bg-2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--card-line)}
+.fl-done{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--r-3);background:var(--bg-2);flex-wrap:wrap}
+.fl-busy{position:relative;display:grid;place-items:center;height:180px;border-radius:var(--r-3);background:var(--bg-2);overflow:hidden}
+.fl-dots{position:absolute;inset:0}
+.fl-dots i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:var(--tx-3);opacity:.55;animation:fl-drift 8s var(--ease-io) var(--d) infinite alternate}
+@keyframes fl-drift{from{transform:translate(-14px,-8px)}to{transform:translate(14px,8px)}}
+.fl-busy-pill{position:relative;display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px;border-radius:var(--r-pill);background:var(--bg-4);box-shadow:var(--sh-pop);font-size:13px;line-height:1.3;font-weight:500}
+
+/* ---------- charge accounts: Mercury hero figure (M1) ---------- */
+.fl-hero{display:flex;flex-direction:column;gap:4px;padding:8px 32px 28px}
+@container page (max-width:860px){.fl-hero{padding:4px 24px 20px}}
+.fl-herofig{font-size:40px;line-height:1.15;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fl-herofig .cents,.fl-bigmoney .cents{font-size:60%;color:var(--tx-2);vertical-align:.45em;letter-spacing:0}
+.fl-herobar{width:min(480px,100%);margin:12px 0 4px}
+.fl-bigmoney{font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin-top:8px}
+.fl-charge .tbl td{height:56px}
+
+/* ---------- driver queue: Origin review card (O5) ---------- */
+.fl-qcard .vphoto.sm{width:64px;height:48px;border-radius:var(--r-2)}
+.fl-q-unit{display:flex;align-items:center;gap:14px;min-width:0}
+.fl-qlegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;line-height:1.4;color:var(--tx-3)}
+.fl-qlegend>span{display:inline-flex;align-items:center;gap:6px}
+.fl-qlegend>span.on{color:var(--tx-1)}
+.fl-qlegend i{width:8px;height:8px;border-radius:50%;flex:none}
+.fl-q-say{font-size:28px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
+.fl-q-match{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-3);background:var(--bg-3);min-width:0}
+
+/* ---------- setup: FLORA settings (F13) ---------- */
+.fl-use{display:flex;align-items:center;gap:12px;margin-top:2px}
+.fl-use>span:first-child{min-width:88px}
+.fl-use .bar{width:min(220px,40%);flex:none}
+
+
+/* ---------- vehicles: list (Mercury M4) and grid (Air A2) ---------- */
+.fl-list,.fl-grid{min-width:0}
+.fl-list .fl-gonly{display:none}
+.fl-layout .seg-item{padding:0 8px}
+.fl-grid .tbl thead{display:none}
+.fl-grid .tbl{display:block}
+.fl-grid .tbl tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px 12px;padding:12px 32px 8px}
+.fl-grid .tbl tbody tr{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:var(--r-2)}
+.fl-grid .tbl td{display:none;height:auto;padding:0;box-shadow:none;max-width:none;white-space:normal}
+.fl-grid .tbl tbody tr:hover td,.fl-grid .tbl tbody tr.kb td{background:none}
+.fl-grid .tbl tbody tr.sel td{background:none}
+.fl-grid .tbl td.cell-main{display:block;padding:0}
+.fl-grid .tbl td.chk{display:grid;place-items:center;position:absolute;z-index:2;top:10px;left:10px;width:26px;height:26px;padding:0;border-radius:50%;background:rgba(11,11,13,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity var(--d-1)}
+.fl-grid .tbl tr:hover td.chk,.fl-grid .tbl.has-sel td.chk{opacity:1}
+.fl-grid .tbl td.chk .row-n{display:none}
+.fl-grid .tbl td.end{display:block;position:absolute;z-index:2;top:10px;right:10px;padding:0}
+.fl-grid .tbl .row-chev{display:none}
+.fl-grid .tbl .row-act{width:26px;height:26px;border-radius:50%;background:rgba(11,11,13,.55);color:#F4F4F6;backdrop-filter:blur(6px)}
+.fl-grid .tbl .row-act:hover{background:rgba(11,11,13,.8)}
+.fl-grid .vcell{flex-direction:column;align-items:stretch;gap:12px;padding:0}
+.fl-grid .vphoto.sm{width:100%;height:auto;aspect-ratio:4/3;border-radius:var(--r-2)}
+.fl-grid .vphoto img{transition:transform .35s var(--ease)}
+.fl-grid .tbl tbody tr:hover .vphoto img{transform:scale(1.035)}
+.fl-grid .tbl tbody tr.sel .vphoto{box-shadow:0 0 0 2px var(--accent)}
+.fl-grid .vcell>.col{gap:2px;padding:0 2px}
+.fl-grid .fl-unit{font-size:14px;line-height:1.4;font-weight:600}
+.fl-grid .vcell{gap:10px}
+.fl-grid .tbl-foot{padding-top:16px}
+.fl-unit{min-width:0}
+
+/* ---------- vehicle drawer (Mercury M5) ---------- */
+.fl-stbtn{height:24px;gap:6px;cursor:pointer;color:var(--tx-1);background:var(--bg-3);transition:background var(--d-1)}
+.fl-stbtn:hover{background:var(--bg-4)}
+.fl-stbtn svg{color:var(--tx-3)}
+.fl-issues{display:flex;flex-direction:column;border-radius:var(--r-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+.fl-issue{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;min-width:0}
+.fl-issue+.fl-issue{box-shadow:0 -1px 0 var(--line)}
+div.fl-issue:only-child,.col>.fl-issue{border-radius:var(--r-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+.fl-tone{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none;background:var(--bg-3);color:var(--tx-2)}
+.fl-tone.bad{background:var(--bad-bg);color:var(--bad)}
+.fl-tone.warn{background:var(--warn-bg);color:var(--warn)}
+.fl-tone.ok{background:var(--ok-bg);color:var(--ok)}
+.fl-tone.info{background:var(--accent-bg);color:var(--accent)}
+.stat-value .fl-u{font-size:60%;color:var(--tx-2);margin-left:4px;letter-spacing:0;font-weight:500}
+.fl-odo{display:flex;flex-direction:column;gap:12px}
+.fl-placecard{border-radius:var(--r-3);overflow:hidden;background:var(--bg-3)}
+.fl-placemap{position:relative;height:176px}
+.fl-placemap>*{position:absolute;inset:0}
+.fl-placebody{display:flex;align-items:center;gap:12px;padding:12px 14px;min-width:0}
+.fl-doc-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-2);background:var(--bg-3);color:var(--tx-2);flex:none}
+
+@media (prefers-reduced-motion: reduce){
+  .fl-dots i,.fl-panel,.fl-progress{animation:none}
+  .fl-grid .vphoto img,.fl-scard-photo img,.fl-progress-bar>i{transition:opacity .12s}
+  .fl-grid .tbl tbody tr:hover .vphoto img,.fl-scard-photo:hover img{transform:none}
+}
+/* AM3's stat row is open: no box, no dividers */
+.fl-place .strip{box-shadow:none;border-radius:0}
+.fl-place .strip-cell{padding:4px 4px 0}
+.fl-place .strip-cell+.strip-cell{box-shadow:none}
+.fl-place .strip-cell .val{font-size:16px}
+.fl-zoom{bottom:32px}
+@container page (max-width:860px){.fl-grid .tbl tbody{padding:8px 24px 8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+
+
+/* ---------- light pass (18 Dec): Mercury M2 scale ---------- */
+.fl-ov .stack{gap:3px}
+.fl-ov .stack>i{border-radius:4px}
+.fl-ov .fl-lrow.fl-lbar{gap:8px;padding-top:10px;padding-bottom:12px}
+.fl-ov .fl-lbar .bar{height:3px}
+
+/* Air grid (A2): each tile says what is its own (unit, driver, region, reading) under the shared model photo */
+.fl-gdriver{align-items:center;gap:6px;min-width:0;font-size:13px;line-height:1.4;color:var(--tx-2)}
+.fl-grid .fl-gonly.fl-gdriver{display:flex}
+.fl-grid .fl-gdriver .avatar{width:20px;height:20px;font-size:12px}
+.fl-nod{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--line-3)}
+.fl-grid .vcell>.col{gap:4px}
+.fl-grid .vcell-sub{font-size:12.5px;color:var(--tx-3)}
+.fl-gnote{display:inline-flex;align-items:center;gap:6px;margin-left:4px;font-size:13px;line-height:1.3;color:var(--tx-3);white-space:nowrap;cursor:help}
+@container page (max-width:980px){.fl-gnote{display:none}}
+.fl-ov .fl-lrow.fl-lbar+.fl-lrow.fl-lbar{box-shadow:none}
+.fl-herobar{width:min(720px,100%);margin:16px 0 6px}
+.fl-herobar .stack>i{border-radius:4px}
+.fl-q-say{font-size:40px;line-height:1.15;letter-spacing:-.03em}
+/* Drivers: Mercury's open KPI row (M1 Bill Pay): grey label, 28 px figure, one quiet line or bar; no box */
+.fl-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,280px));gap:48px;padding:12px 32px 28px}
+@container page (max-width:860px){.fl-kpis{gap:24px;padding:4px 24px 20px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fl-kpi{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fl-kpi .bar{margin-top:10px;height:4px}
+.fl-kpi .delta .status{gap:6px}
+/* Charge accounts: Mercury home's centred column (M1, about 740 of 1440), so three shops never sit in a 1240-wide void */
+.fl-charge{width:100%;max-width:944px;margin:0 auto}
+.fl-col-head h2{font-size:18px}
+
+.fl-grid .tbl tbody tr.kb .vphoto,.fl-grid .tbl tbody tr:focus-within .vphoto{outline:2px solid var(--accent);outline-offset:3px}
+.fl-grid .tbl tbody tr:focus-within td.chk,.fl-grid .tbl tbody tr.kb td.chk{opacity:1}
+.fl-ov .fl-two,.fl-ov .fl-two+.fl-cols{border-top:1px solid var(--line);padding-top:28px}

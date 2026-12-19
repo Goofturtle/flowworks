@@ -1,0 +1,4 @@
+/* capture workflow styles. Only this workflow uses these rules (loaded from site/index.html). */
+.capture-events article{display:grid;grid-template-columns:84px 12px minmax(0,1fr) auto;align-items:start;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.capture-events article i{border-radius:50%;width:9px;height:9px;margin-top:6px;background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
+.capture-track{display:flex;gap:4px;height:30px}.capture-track i{background:var(--segment);flex:var(--length);border-radius:5px}
