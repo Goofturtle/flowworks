@@ -1,6 +1,5 @@
 /* The FlowWorks picture kit (js/ui/art.js). Rules: ref/FUSION.md "Visual language (18 Dec)".
    Serif display face for photo banners only (FLORA "Custom Actions", Origin "Review your income"). */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap');
 
 /* Solid colors are shared with the Agent gallery, including night backgrounds. */
 :is(.art,.art-hero,.art-tile){background:var(--sheet-day)}

@@ -11,9 +11,10 @@ permission of the copyright holder.
 
 To ask for permission, contact the owner of this repository through GitHub.
 
-Third-party components in the vendor/ folder (Preact, htm and Lucide) belong
-to their authors and remain under their own licences, which are included in
-that folder. Any third-party photographs or other third-party content remain
-the property of their authors under their own licences.
+Third-party components in the vendor/ folder (Preact, htm, Lucide, PDF.js with
+its embedded OpenJPEG decoder, fflate, and the Inter and Newsreader fonts)
+belong to their authors and remain under their own licences, which are included
+or listed in that folder. Any third-party photographs or other third-party
+content remain the property of their authors under their own licences.
 
 THIS MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

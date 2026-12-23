@@ -1,0 +1,39 @@
+.au-code pre{font:12px/1.6 Consolas,monospace;background:var(--bg-2);padding:18px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:51dvh;overflow:auto;margin:16px 0}.au-code p{line-height:1.5;color:var(--tx-2)}.au-code .btn{float:right}
+.au{max-width:1000px;margin:0 auto;padding:clamp(26px,5vh,65px) clamp(24px,4vw,56px) 80px;container:au / inline-size}
+.au-intro,.au-head,.au-form footer,.au-chat footer,.au-row,.au-row a,.au-caption,.au-line,.au-chat li,.au-grid strong,.au-agent,.au-head a,.au-error{display:flex;align-items:center;gap:10px}
+.au-intro,.au-head,.au-form footer,.au-grid strong,.au-chat footer{justify-content:space-between}
+.au-intro{margin-bottom:24px}
+.au h2{font-size:clamp(26px,3.7cqw,34px);font-weight:590;letter-spacing:-.048em;line-height:1.15}
+.au h3,.au-chat strong,.au-grid strong{font-size:17px;letter-spacing:-.025em;font-weight:560;line-height:1.3}
+.au p,.au-grid button>span:last-child,.au small,.au-support,.au-chat small,.au-caption{color:var(--tx-2);font-size:14px;line-height:1.55}
+.au p{margin-top:9px;max-width:46ch}
+.au small,.au-support,.au-chat small,.au-caption{font-size:12.5px;color:var(--tx-3)}
+.au-drawing{width:31%;flex:none}
+.au-pulse{stroke-dasharray:13 310;animation:auSwim 4s linear infinite}
+@keyframes auSwim{0%{stroke-dashoffset:15}78%,100%{stroke-dashoffset:-308}}
+.au-form{padding:21px 19px 15px 22px;background:var(--bg-0);border:1px solid color-mix(in srgb,var(--line-2),var(--tx-3) 29%);border-radius:22px;box-shadow:0 2px 4px #11133705,0 8px 29px #21276a0b;transition:box-shadow .2s,border-color .2s}
+.au-form:focus-within{border-color:#8689e5;box-shadow:0 0 0 3px #6266e211,0 10px 30px #2527690b}
+.au-form textarea{background:none;border:none;color:var(--tx-1);outline:none!important;resize:none;width:100%;font:inherit;font-size:17px;line-height:1.54;letter-spacing:-.013em;max-height:25vh;min-height:80px;field-sizing:content}
+.au-form textarea::placeholder{color:var(--tx-3);opacity:.85}
+.au footer{padding-top:10px}.au-agent,.au-head a{font-size:13px;font-weight:510;gap:7px;color:var(--tx-2)}.au-agent svg,.au-head a:hover,.au-agent:hover{color:var(--accent)}
+.au-form .btn{height:37px;border-radius:24px;padding:0 17px}.au-support{text-align:right;margin:10px 4px 0}.au-error{font-size:13px;margin:12px 4px;color:var(--bad,var(--tx-1))}
+.au-section{margin-top:32px}.au-head,.au-section>h3{margin-bottom:16px}.au-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.au-grid button,.au-chat{padding:21px;border:1px solid var(--line-2);border-radius:16px;text-align:left;background:var(--bg-0);transition:background .2s,box-shadow .2s,border-color .2s}.au-grid button{display:flex;align-items:stretch;flex-direction:column;gap:6px}
+.au-grid button:hover{border-color:#9195d6;box-shadow:0 6px 16px #2824770a}
+.au-grid strong{font-size:15.5px;margin-top:10px}.au-grid strong svg{color:var(--tx-3)}.au-grid button>span:last-child{font-size:13.5px;max-width:42ch}
+.au-line{gap:0}.au-line em{display:block;height:1px;width:19px;background:var(--line-2)}.au-line small{margin-left:8px}
+.au-line i,.au-chat i{display:grid;width:32px;height:32px;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--tone,#6771f1) 13%,var(--bg-0));color:color-mix(in srgb,var(--tone,#6771f1) 78%,var(--tx-1));flex:none}
+:is(.au-chat,.au-line) [data-kind=Start]{--tone:#00a98b}
+:is(.au-chat,.au-line) [data-kind=Decide]{--tone:#ed9426}
+:is(.au-chat,.au-line) [data-kind=Act]{--tone:#288de7}
+.au-grid button:hover .au-line i{animation:auTap .38s ease-out both}
+.au-grid .au-line i:nth-of-type(2){animation-delay:.08s!important}.au-grid .au-line i:nth-of-type(3){animation-delay:.16s!important}.au-grid .au-line i:nth-of-type(4){animation-delay:.24s!important}
+@keyframes auTap{50%{transform:translateY(-3px)}}
+.au-row{padding:4px 9px;border-radius:12px;margin:0 -9px}.au-row:hover{background:var(--bg-2)}.au-row a{flex:1;gap:15px;padding:9px 0;min-width:0}.au-row a>span:nth-child(2){flex:1;min-width:0}.au-row strong{display:block;font-size:14px;font-weight:550}
+.au-chat{max-width:555px;margin:16px 0 8px;container:chatdraft / inline-size}.au-caption{margin-bottom:10px;gap:7px}.au-caption span{margin-left:auto}
+.au-chat ol{list-style:none;margin:16px 0;padding:0}.au-chat li{position:relative;line-height:1.5;padding-bottom:12px;font-size:14px;overflow-wrap:anywhere}.au-chat li:not(:last-child):before{content:"";position:absolute;left:16px;bottom:0;top:calc(50% + 10px);border-left:1px solid var(--line-2)}.au-chat li:last-child{padding-bottom:0}.au-chat footer{padding-top:14px;border-top:1px solid var(--line-2)}
+@container chatdraft (width<350px){.au-chat footer{align-items:flex-start;flex-direction:column}}
+@container au (width<620px){.au-intro{position:relative;padding-top:24px;margin-bottom:16px}.au-drawing{position:absolute;width:112px;top:-16px;right:0}.au h2{max-width:19ch}.au-grid{grid-template-columns:1fr}.au-row .au-line{display:none}.au h3{font-size:16px}.au-head a{font-size:12px}.au-form{padding:16px}.au-form textarea{font-size:16px;min-height:105px}.au-form .btn{padding:0 12px}.au-support{font-size:11.5px}.au-head{gap:4px}.au-section{margin-top:25px}}
+@media(max-width:560px){.au-page .ph-actions{display:none!important}.nd-page .ph-title h1{font-size:0}.nd-page .ph-title h1:after{content:'Map';font-size:18px}.nd-page .ph-start{gap:7px}.au{padding:24px 17px 65px}.au-grid button{padding:17px}.au-head a{gap:2px}.au-chat{padding:16px}}
+@media(prefers-reduced-motion:reduce){.au .au-pulse,.au .au-grid button:hover .au-line i{animation:none}}
+

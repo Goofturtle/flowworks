@@ -22,6 +22,22 @@
 .op-amount{font-size:34px;line-height:1.2;letter-spacing:-.025em;font-weight:550}
 .op .tbl .row-act{opacity:1}
 .op .tbl-wrap{max-width:100%}
+@container (max-width:530px){
+ .op .tbl:has([data-column=progress]){table-layout:fixed}
+ .op .tbl:has([data-column=progress]) :is(td,th){white-space:normal;overflow-wrap:anywhere;padding-inline:5px}
+ .op .tbl:has([data-column=progress]) [data-column=updated]{display:none}
+ .op .tbl:has([data-column=progress]) th[data-column=progress]{width:85px}
+ .op .tbl:has([data-column=progress]) th.end{width:31px!important}
+ .op .tbl:has([data-column=progress]) td.end,.op .tbl:has([data-column=progress]) td:first-child,.op .tbl:has([data-column=progress]) th:first-child{padding-inline:4px}
+ .op .tbl:has([data-column=review]):has([data-column=merchant]) :is(thead,tbody){display:block}
+ .op .tbl:has([data-column=review]):has([data-column=merchant]) tr{display:grid;grid-template-columns:minmax(0,1fr) 25% 29%;padding:6px 0;border-bottom:1px solid var(--line)}
+ .op .tbl:has([data-column=review]):has([data-column=merchant]) :is(td,th){border:0;height:auto;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:7px 4px}
+ .op .tbl th[data-column=review]{display:none}
+ .op .tbl td[data-column=review]{grid-column:1/-1}
+ .op .tbl td[data-column=review] .row{justify-content:flex-end}
+ .op .tbl:has([data-column=merchant]):has([data-column=category]):not(:has([data-column=review])){table-layout:fixed}
+ .op .tbl:has([data-column=merchant]):has([data-column=category]):not(:has([data-column=review])) :is(th,td){padding:9px 4px;white-space:normal;overflow-wrap:anywhere;height:auto}
+}
 .op .tbl td{font-size:14px}
 .op .op-prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}
 @container page (max-width:830px){.op-split{grid-template-columns:minmax(0,1fr)}.op .art-hero-text{padding:24px}.op .art-hero-title{font-size:23px}.op .strip .val{font-size:18px}.op .op-panel{padding:16px}}

@@ -3,11 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>FlowWorks</title>
+<title>FlowWorks — One AI workspace for your operations</title>
+<meta name="description" content="Manage people, fleet, field reports and finances in FlowWorks. Explore the interactive workspace and see how an AI agent can help teams follow up.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6.5' fill='%230B0B0D'/%3E%3Cpath d='M8 6.5h8.5v2.6h-5.7v2.5h4.9v2.6h-4.9v3.3H8z' fill='%238B92F7'/%3E%3C/svg%3E">
+<style>
+  /* Load: only the page background for 200 ms, then the mark if still loading; the page fades in once its styles, first screen and fonts are ready. */
+  html.fw-loading{background:#fff}
+  html.fw-loading[data-theme="dark"]{background:#060606}
+  html.fw-intro .boot{background:none}
+  html.fw-loading #app{opacity:0}
+  html:not(.fw-loading) .boot,html.fw-intro .boot svg{display:none}
+  .boot{position:fixed;inset:0;display:grid;place-items:center;opacity:0;animation:fw-in .18s ease-out .2s forwards}
+  html.fw-shown #app{animation:fw-in .18s ease-out}
+  @keyframes fw-in{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.boot{animation-duration:0s}html.fw-shown #app{animation:none}}
+</style>
+<template id="app-css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/engine.css">
@@ -24,29 +38,46 @@
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="css/phone.css">
 <link rel="stylesheet" href="css/search.css">
-<script defer src="vendor/lucide-0.469.0.min.js"></script>
-<style>
-  /* Load: only the page background for 200 ms, then the mark if still loading; the app fades in once its first screen and fonts are ready. */
-  html.fw-loading #app{opacity:0}
-  html:not(.fw-loading) .boot{display:none}
-  .boot{position:fixed;inset:0;opacity:0;animation:fw-in .18s ease-out .2s forwards}
-  html.fw-shown #app{animation:fw-in .18s ease-out}
-  @keyframes fw-in{from{opacity:0}to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.boot{animation-duration:0s}html.fw-shown #app{animation:none}}
-</style>
+<link rel="stylesheet" href="css/review.css">
+<link rel="stylesheet" href="css/console.css">
+</template>
+<template id="intro-css">
+<link rel="modulepreload" href="assets/js/landing.js">
+<link rel="preload" href="vendor/Inter-latin.woff2" fetchpriority="high" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/light.css">
+</template>
 <script>
-  // Decide the theme before the first paint, and keep the app hidden until its first screen is ready.
+  // Keep existing workspace hash links and let ordinary anchors belong to the public page.
+  const appRoute=()=>location.hash.startsWith('#/')&&!/^#\/(?:landing|welcome)\b/.test(location.hash);
+  const workspace=appRoute();
+  if(workspace){
+    const icons=document.createElement('script');
+    icons.src='vendor/lucide-0.469.0.min.js';
+    window.iconsReady=new Promise((ok,fail)=>{icons.onload=ok;icons.onerror=fail});
+    document.head.append(icons);
+  }
+  document.head.append(document.getElementById(workspace?'app-css':'intro-css').content.cloneNode(true));
+  // Decide the theme before the first paint, and keep the page hidden until its styles, first screen and fonts are ready.
   (function () {
     var d = document.documentElement; d.classList.add('fw-loading');
-    try { var s = JSON.parse(localStorage.getItem('fw:state:' + new URL('./', location.href).pathname) || 'null'); if (s && s.v === 6 && s.ui && (s.ui.uiV || 1) >= 2 && s.ui.theme) d.dataset.theme = s.ui.theme; } catch (e) {}
+    if (!workspace) d.classList.add('fw-intro');
+    else try { var s = JSON.parse(localStorage.getItem('fw:state:' + new URL('./', location.href).pathname) || 'null'); if (s && s.v === 7 && s.ui && (s.ui.uiV || 1) >= 2 && s.ui.theme) d.dataset.theme = s.ui.theme; } catch (e) {}
+    var loaded = function (list) { return Promise.all(list.map(function (l) { return new Promise(function (r) { l.addEventListener('load', r); l.addEventListener('error', r); }); })); };
+    var sheets = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]')), own = function (l) { return l.href.startsWith(location.origin); };
+    var styles = loaded(sheets.filter(own)), fontStyles = loaded(sheets.filter(function (l) { return !own(l); }));
     var ready = false;
     Object.defineProperty(window, '__fwReady', { configurable: true, get: function () { return ready; }, set: function (v) {
       if (!v || ready) return; ready = true;
-      var f = document.fonts ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1000); })]) : Promise.resolve();
-      f.then(function () { requestAnimationFrame(function () { d.classList.remove('fw-loading'); d.classList.add('fw-shown'); }); });
+      styles.then(function () {
+        var fonts = fontStyles.then(function () { d.offsetWidth; return document.fonts && document.fonts.ready; });
+        return Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1000); })]);
+      }).then(function () { requestAnimationFrame(function () { d.classList.remove('fw-loading'); d.classList.add('fw-shown'); }); });
     } });
   })();
+  addEventListener('hashchange',()=>{ if(workspace!==appRoute()) location.reload() });
 </script>
+
 </head>
 <body>
 <div id="app"></div>
@@ -63,6 +94,11 @@
     }
   }, true);
 </script>
-<script type="module" src="assets/js/app.js"></script>
+<script type="module">
+  (workspace ? window.iconsReady.then(()=>import('./assets/js/app.js')) : import('./assets/js/landing.js')).catch(error => {
+    console.error(error);
+    document.querySelector('.boot')?.append('Could not load FlowWorks. Refresh to try again.');
+  });
+</script>
 </body>
 </html>

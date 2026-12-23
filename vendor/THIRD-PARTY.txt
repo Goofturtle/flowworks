@@ -1,0 +1,8 @@
+Third-party components in this folder whose licence text is not included as a
+separate file here.
+
+OpenJPEG (compiled to WebAssembly and embedded in pdf.worker.min.js)
+Version: the build that ships inside PDF.js 4.10.38; the file does not state
+OpenJPEG's own version number.
+Licence: BSD 2-Clause
+Upstream: https://github.com/uclouvain/openjpeg
