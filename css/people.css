@@ -268,6 +268,16 @@ a.pp-vcard:hover .chev{transform:translateX(2px);color:var(--tx-2)}
 @container page (max-width:900px){.ij-hero{grid-template-columns:minmax(0,1fr);padding:24px}}
 .ij-days{display:flex;flex-direction:column;gap:8px;min-width:0}
 .ij-days-m,.ij-days-g{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));column-gap:5px}
+@media(max-width:680px){.ij-days-m .ij-tight{visibility:hidden}}
+@container (max-width:620px){
+ .ij-list .tbl{table-layout:fixed}
+ .ij-list .tbl :is(td,th):not(.end,.chk){padding-inline:7px;min-width:0}
+ .ij-list .tbl [data-column=person]{width:44%}
+ .ij-list .tbl :is(.pp-pcell,.cell-two){min-width:0;max-width:100%!important}
+ .ij-list .tbl .pp-pcell>.cell-two{flex:1}
+ .ij-list .tbl .end{padding-inline:4px!important}
+}
+@container (max-width:400px){.ij-list .tbl .pp-pcell>:first-child:not(.cell-two){display:none}}
 .ij-days-m span{font-size:12px;line-height:1.3;color:var(--tx-3);white-space:nowrap;overflow:visible}
 .ij-days-g{grid-template-rows:repeat(7,auto);grid-auto-flow:column;row-gap:5px}
 .ij-day{display:block;aspect-ratio:1;border-radius:4px;background:var(--bg-3);animation:pop .4s var(--ease) both}

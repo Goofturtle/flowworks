@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>FlowWorks</title>
+<title>FlowWorks — One AI workspace for your operations</title>
+<meta name="description" content="Manage people, fleet, field reports and finances in FlowWorks. Explore the interactive workspace and see how an AI agent can help teams follow up.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6.5' fill='%230B0B0D'/%3E%3Cpath d='M8 6.5h8.5v2.6h-5.7v2.5h4.9v2.6h-4.9v3.3H8z' fill='%238B92F7'/%3E%3C/svg%3E">
+<template id="app-css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
@@ -24,7 +26,29 @@
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="css/phone.css">
 <link rel="stylesheet" href="css/search.css">
-<script defer src="vendor/lucide-0.469.0.min.js"></script>
+<link rel="stylesheet" href="css/review.css">
+<link rel="stylesheet" href="css/console.css">
+</template>
+<template id="intro-css">
+<link rel="modulepreload" href="assets/js/landing.js">
+<link rel="preload" href="vendor/Inter-latin.woff2" fetchpriority="high" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/light.css">
+</template>
+<script>
+  // Keep existing workspace hash links and let ordinary anchors belong to the public page.
+  const appRoute=()=>location.hash.startsWith('#/')&&!/^#\/(?:landing|welcome)\b/.test(location.hash);
+  const workspace=appRoute();
+  if(workspace){
+    const icons=document.createElement('script');
+    icons.src='vendor/lucide-0.469.0.min.js';
+    window.iconsReady=new Promise((ok,fail)=>{icons.onload=ok;icons.onerror=fail});
+    document.head.append(icons);
+  }
+  document.head.append(document.getElementById(workspace?'app-css':'intro-css').content.cloneNode(true));
+  addEventListener('hashchange',()=>{ if(workspace!==appRoute()) location.reload() });
+</script>
+
 </head>
 <body>
 <div id="app">
@@ -42,6 +66,11 @@
     }
   }, true);
 </script>
-<script type="module" src="assets/js/app.js"></script>
+<script type="module">
+  (workspace ? window.iconsReady.then(()=>import('./assets/js/app.js')) : import('./assets/js/landing.js')).catch(error => {
+    console.error(error);
+    document.querySelector('.boot')?.append('Could not load FlowWorks. Refresh to try again.');
+  });
+</script>
 </body>
 </html>
